@@ -1,0 +1,18 @@
+{
+  "nodes": ["office", "core", "backup", "app"],
+  "links": [
+    {"id": "fiber", "a": "office", "b": "core", "cost": 1},
+    {"id": "core-app", "a": "core", "b": "app", "cost": 1},
+    {"id": "radio", "a": "office", "b": "backup", "cost": 4},
+    {"id": "backup-app", "a": "backup", "b": "app", "cost": 2}
+  ],
+  "source": "office",
+  "target": "app",
+  "end": 180,
+  "events": [
+    {"time": 30, "link": "fiber", "state": "down"},
+    {"time": 75, "link": "radio", "state": "down"},
+    {"time": 100, "link": "radio", "state": "up"},
+    {"time": 130, "link": "fiber", "state": "up"}
+  ]
+}
